@@ -38,6 +38,14 @@
 			tooltip: 'Send logs / Publish mods'
 		},
 		{
+			// Miles's Balance changes page on his site, opened in the browser.
+			to: 'external:changes',
+			icon: 'mdi:scale-balance',
+			tooltip: 'Balance changes (opens in your browser)',
+			outline: false,
+			external: 'https://sleepymiles.github.io/miles-lc-mods/changes.html'
+		},
+		{
 			to: '/prefs',
 			icon: 'mdi:cog',
 			tooltip: m.navBar_link_prefs()
