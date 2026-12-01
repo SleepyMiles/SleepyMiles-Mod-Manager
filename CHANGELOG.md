@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.13
+
+- New **Balance changes** button in the left sidebar (scales icon) and in the Help menu. It opens Miles's Balance changes page, with every buff, nerf and tweak to items in his mods, in your browser.
+
 ## 1.0.12
 
 - Unused config: configs of mods that have no DLL of their own are kept, such as SoundAPI sound packs (`soundpack.*.cfg`, e.g. LethalResonance). A config now also counts as in use if any installed mod's folder or file carries the mod's name.

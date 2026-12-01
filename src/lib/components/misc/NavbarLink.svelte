@@ -2,6 +2,7 @@
 	import Icon from '@iconify/svelte';
 	import { page } from '$app/state';
 	import Tooltip from '$lib/components/ui/Tooltip.svelte';
+	import { open as shellOpen } from '@tauri-apps/plugin-shell';
 
 	type Props = {
 		to: string;
@@ -9,9 +10,11 @@
 		tooltip: string;
 		disabled?: boolean;
 		outline?: boolean;
+		/** Opens this web page in the browser instead of going to an app page. */
+		external?: string;
 	};
 
-	let { to, icon, tooltip, outline = true, disabled = false }: Props = $props();
+	let { to, icon, tooltip, outline = true, disabled = false, external }: Props = $props();
 
 	let active = $derived(page.url.pathname === to);
 	let hasOutline = $derived(outline && !active);
@@ -26,6 +29,16 @@
 			class={[
 				commonClasses,
 				'text-primary-300 dark:text-primary-500 cursor-not-allowed opacity-50'
+			]}
+		>
+			{@render icon_()}
+		</button>
+	{:else if external}
+		<button
+			onclick={() => shellOpen(external)}
+			class={[
+				'text-primary-400 hover:text-primary-500 dark:text-primary-500 dark:hover:bg-primary-800 dark:hover:text-primary-400 hover:bg-primary-200',
+				commonClasses
 			]}
 		>
 			{@render icon_()}

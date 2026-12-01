@@ -211,6 +211,10 @@
 					onclick: () => shellOpen('https://sleepymiles.github.io/miles-lc-mods/')
 				},
 				{
+					text: 'Balance changes',
+					onclick: () => shellOpen('https://sleepymiles.github.io/miles-lc-mods/changes.html')
+				},
+				{
 					text: m.menuBar_help_item_3(),
 					onclick: () => (aboutOpen = true)
 				}
