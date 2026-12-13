@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- **R.E.P.O. support.** Pick R.E.P.O. in the game list at the top to make R.E.P.O. profiles and install its mods from Thunderstore. Lethal Company stays the default, and Miles's site mods stay Lethal Company only.
+- **Send logs** sends the open game's own Player.log: R.E.P.O.'s when R.E.P.O. is picked.
+- With R.E.P.O. picked, the Lethal Company-only buttons (Send logs / Publish mods, Balance changes) are hidden from the left sidebar. Send logs is still in the Help menu.
+
 ## 1.0.13
 
 - New **Balance changes** button in the left sidebar (scales icon) and in the Help menu. It opens Miles's Balance changes page, with every buff, nerf and tweak to items in his mods, in your browser.

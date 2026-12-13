@@ -2,13 +2,19 @@
 	import NavbarLink from './NavbarLink.svelte';
 	import { m } from '$lib/paraglide/messages';
 	import games from '$lib/state/game.svelte';
+	import { Backend } from '$lib/types';
 	import { loaderSupportsModpacks } from '$lib/util';
 
 	const modpacksDisabled = $derived(
 		!games.active || !loaderSupportsModpacks(games.active.modLoader)
 	);
 
-	const links = $derived([
+	// Publishing and the Balance changes page are about Miles's site, so they only show for games that use it
+	// (Lethal Company, not R.E.P.O.). Send logs stays in the Help menu for every game.
+	const usesSite = $derived(games.activeBackends.includes(Backend.SleepyMiles));
+	const siteOnly = new Set(['/upload', 'external:changes']);
+
+	const allLinks = $derived([
 		{
 			to: '/',
 			icon: 'mdi:account-circle',
@@ -51,6 +57,8 @@
 			tooltip: m.navBar_link_prefs()
 		}
 	]);
+
+	const links = $derived(allLinks.filter((link) => usesSite || !siteOnly.has(link.to)));
 </script>
 
 <nav class="dark:bg-primary-900 bg-primary-100 relative flex shrink-0 flex-col gap-2 px-3">

@@ -1,6 +1,6 @@
 //! "Send logs to Miles": zips the game's logs and posts them to Miles's Discord channel.
 //!
-//! The zip has the active profile's BepInEx log, Lethal Company's Player.log (and Player-prev.log,
+//! The zip has the active profile's BepInEx log, the game's Player.log (Lethal Company or R.E.P.O.; and Player-prev.log,
 //! which has the crash when the game was restarted after it), this app's own log, and a list of the
 //! profile's mods. The Discord webhook comes from `app-config.json` on Miles's site (stored base64'd
 //! so scanners don't flag it), so he can reset it without an app update.
@@ -46,13 +46,15 @@ pub struct LogsInfo {
     files: Vec<LogFile>,
 }
 
-fn player_log_dir() -> Option<PathBuf> {
-    dirs_next::home_dir().map(|h| {
-        h.join("AppData")
-            .join("LocalLow")
-            .join("ZeekerssRBLX")
-            .join("Lethal Company")
-    })
+/// Where the game writes its Player.log (`LocalLow\<company>\<product>`), and the name shown for it.
+/// None for a game we don't know: then only the BepInEx and app logs are sent.
+fn player_log_dir(game_slug: &str) -> Option<(PathBuf, &'static str)> {
+    let (company, product, name) = match game_slug {
+        "lethal-company" => ("ZeekerssRBLX", "Lethal Company", "Lethal Company"),
+        "repo" => ("semiwork", "Repo", "R.E.P.O."),
+        _ => return None,
+    };
+    dirs_next::home_dir().map(|h| (h.join("AppData").join("LocalLow").join(company).join(product), name))
 }
 
 fn log_file(name: &str, label: &str, path: PathBuf) -> LogFile {
@@ -76,8 +78,8 @@ fn collect(manager: &ModManager) -> (LogsInfo, String) {
     if let Ok(path) = profile.log_path() {
         files.push(log_file("LogOutput.log", "BepInEx log (this profile)", path));
     }
-    if let Some(dir) = player_log_dir() {
-        files.push(log_file("Player.log", "Lethal Company Player.log", dir.join("Player.log")));
+    if let Some((dir, game_name)) = player_log_dir(&manager.active_game().game.slug) {
+        files.push(log_file("Player.log", &format!("{game_name} Player.log"), dir.join("Player.log")));
         files.push(log_file(
             "Player-prev.log",
             "Previous Player.log (from before the last restart)",
