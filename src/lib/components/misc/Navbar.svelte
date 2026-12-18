@@ -10,7 +10,7 @@
 	);
 
 	// Publishing and the Balance changes page are about Miles's site, so they only show for games that use it
-	// (Lethal Company, not R.E.P.O.). Send logs stays in the Help menu for every game.
+	// (games.json "backends": Lethal Company and R.E.P.O.). Send logs stays in the Help menu for every game.
 	const usesSite = $derived(games.activeBackends.includes(Backend.SleepyMiles));
 	const siteOnly = new Set(['/upload', 'external:changes']);
 

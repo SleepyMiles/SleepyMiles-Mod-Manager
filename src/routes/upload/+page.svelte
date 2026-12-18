@@ -230,7 +230,8 @@
 				</p>
 				<p class="text-primary-700 dark:text-primary-200 mt-1">{info.description}</p>
 				<p class="text-primary-600 dark:text-primary-300 mt-2 text-sm">
-					{shortenFileSize(info.size)}
+					{#if info.game}<b>{info.game}</b> mod ·
+					{/if}{shortenFileSize(info.size)}
 					{#if info.tag}
 						· publishes as <b>{info.assetName}</b>{/if}
 				</p>

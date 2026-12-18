@@ -45,6 +45,9 @@ pub struct SiteModInfo {
     pub description: String,
     pub website_url: String,
     pub dependencies: Vec<String>,
+    /// Which game the mod is for, as the site shows it ("Lethal Company" or "R.E.P.O."), from the manifest's
+    /// "game" ("repo"; none = Lethal Company). The site's publish script checks the same values.
+    pub game: String,
     /// `data:image/png;base64,...` when the zip has an icon.png.
     pub icon: Option<String>,
     /// Release tag and asset name this would be published as.
@@ -177,6 +180,17 @@ fn check_manifest(manifest: &Value, info: &mut SiteModInfo) {
         None => info.problems.push(
             "manifest.json needs a \"dependencies\" list (it can be empty: []).".into(),
         ),
+    }
+
+    match manifest.get("game") {
+        None => info.game = "Lethal Company".into(),
+        Some(g) => match g.as_str() {
+            Some("lethal-company") => info.game = "Lethal Company".into(),
+            Some("repo") => info.game = "R.E.P.O.".into(),
+            _ => info.problems.push(format!(
+                "\"game\" in manifest.json must be \"repo\" for R.E.P.O. (or left out for Lethal Company), not {g}."
+            )),
+        },
     }
 }
 
@@ -558,6 +572,23 @@ mod tests {
         assert!(is_plain_version("1.2.3") && !is_plain_version("1.2") && !is_plain_version("1.2.3-beta"));
         assert!(is_dependency("Rune580-LethalCompany_InputUtils-0.7.13"));
         assert!(!is_dependency("Rune580-Lethal-Company-0.7.13") && !is_dependency("Rune580-InputUtils"));
+    }
+
+    #[test]
+    fn game_is_read_from_the_manifest() {
+        let check = |game: &str| {
+            let manifest: Value = serde_json::from_str(&format!(
+                r#"{{"name":"A_b","version_number":"1.0.0","description":"","website_url":"","dependencies":[]{game}}}"#
+            ))
+            .unwrap();
+            let mut info = SiteModInfo::default();
+            check_manifest(&manifest, &mut info);
+            (info.game, info.problems)
+        };
+        assert_eq!(check(""), ("Lethal Company".to_owned(), vec![]));
+        assert_eq!(check(r#","game":"repo""#), ("R.E.P.O.".to_owned(), vec![]));
+        let (game, problems) = check(r#","game":"minecraft""#);
+        assert!(game.is_empty() && problems.len() == 1 && problems[0].contains("repo"), "{problems:?}");
     }
 }
 

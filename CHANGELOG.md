@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1
+
+- **Miles's site mods for R.E.P.O.** R.E.P.O. profiles now also get the R.E.P.O. mods from Miles's site, and Lethal Company profiles only get the Lethal Company ones.
+- The **Upload page** shows which game a mod zip is for. A mod is for R.E.P.O. when its manifest.json has `"game": "repo"`; without it, it's a Lethal Company mod.
+- With R.E.P.O. picked, the Send logs / Publish mods and Balance changes buttons are back in the left sidebar.
+
 ## 1.1.0
 
 - **R.E.P.O. support.** Pick R.E.P.O. in the game list at the top to make R.E.P.O. profiles and install its mods from Thunderstore. Lethal Company stays the default, and Miles's site mods stay Lethal Company only.

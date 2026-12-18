@@ -10,6 +10,8 @@ export type SiteModInfo = {
 	description: string;
 	websiteUrl: string;
 	dependencies: string[];
+	/** "Lethal Company" or "R.E.P.O." (from the manifest's "game"; empty when it's not a game the site knows). */
+	game: string;
 	icon: string | null;
 	tag: string;
 	assetName: string;

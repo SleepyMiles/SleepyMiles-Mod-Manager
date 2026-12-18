@@ -63,8 +63,15 @@ impl Backend {
                 ),
                 // GitHub Pages' CDN keeps files for up to 10 minutes; a unique query gets a fresh copy,
                 // so a mod published from the Upload page shows up on the next fetch.
+                // Each game has its own list: Lethal Company's at api/v1/ (where older app versions look),
+                // the others at api/v1/<slug>/ (R.E.P.O.: api/v1/repo/).
                 Backend::SleepyMiles => format!(
-                    "{SITE_URL}api/v1/package-listing-index.gz?t={}",
+                    "{SITE_URL}api/v1/{}package-listing-index.gz?t={}",
+                    if game.slug == "lethal-company" {
+                        String::new()
+                    } else {
+                        format!("{}/", game.slug)
+                    },
                     std::time::SystemTime::now()
                         .duration_since(std::time::UNIX_EPOCH)
                         .map(|d| d.as_secs())

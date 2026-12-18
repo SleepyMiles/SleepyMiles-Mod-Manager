@@ -27,6 +27,10 @@
 			"steam": {
 				"id": 3241660
 			}
-		}
+		},
+		"backends": [
+			"Thunderstore",
+			"SleepyMiles"
+		]
 	}
 ]
